@@ -1,12 +1,15 @@
 
 import bcrypt from "bcryptjs";
 import User from "../models/User.js";
+import pool from "../../config/database.js";
+
 import {
   createDemoSession,
   getDemoSession,
   revokeDemoSession
 } from "./demoSessionService.js";
 
+// REGISTER USER
 export const registerUser = async ({ full_name, email, password }) => {
   const normalizedEmail = String(email || "").trim().toLowerCase();
 
@@ -41,6 +44,7 @@ export const registerUser = async ({ full_name, email, password }) => {
   };
 };
 
+// LOGIN USER
 export const loginUser = async ({ email, password }) => {
   const normalizedEmail = String(email || "").trim().toLowerCase();
 
@@ -50,17 +54,33 @@ export const loginUser = async ({ email, password }) => {
     throw new Error("Invalid email or password.");
   }
 
+  if (user.is_blocked) {
+    throw new Error("Your account has been blocked. Please contact support.");
+  }
+
+  await User.updateLastLogin(user.id);
+
   const session = createDemoSession(user.id);
 
   return {
     user: {
       id: user.id,
       full_name: user.full_name,
-      email: user.email
+      email: user.email,
+      role: user.role
     },
     token: session.token,
     mode: "paper-trading"
   };
+};
+
+// ADMIN LOGIN ACTIVITY
+export const recordUserActivity = async (userId, eventType, page = null) => {
+  await pool.query(
+    `INSERT INTO user_activity_logs (user_id, event_type, page)
+     VALUES ($1, $2, $3)`,
+    [userId, eventType, page]
+  );
 };
 
 export { getDemoSession, revokeDemoSession };

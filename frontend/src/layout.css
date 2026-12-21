@@ -872,6 +872,73 @@
   width: fit-content;
 }
 
+.wallet-balance-card,
+.wallet-transaction-card {
+  background: #172554;
+  color: #ffffff;
+  padding: 25px;
+  border-radius: 14px;
+  margin: 20px 0;
+}
+
+.wallet-balance-card p,
+.wallet-transaction-card p {
+  color: #cbd5e1;
+}
+
+.wallet-balance-card h1 {
+  font-size: 32px;
+  margin: 15px 0;
+}
+
+.wallet-transaction-card input {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin: 15px 0;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.wallet-transaction-card button {
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.wallet-transaction-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.wallet-success-message,
+.wallet-error-message {
+  padding: 14px;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.wallet-success-message {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.wallet-error-message {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.small-note {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 20px;
+}
+
+
 .footer {
   margin-top: 35px;
   padding: 22px 0;
